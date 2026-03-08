@@ -1,0 +1,13 @@
+﻿from pathlib import Path
+src=Path(r'D:\Project\order_sub_project\dash_app.py')
+out=Path(r'D:\work\FMM_System\modules\order_monitor_full.py')
+text=src.read_text(encoding='utf-8')
+text=text.replace('import dash\nfrom dash import dcc, html, dash_table','from dash import dcc, html, dash_table, callback')
+text=text.replace('app = dash.Dash(__name__)\napp.title = "Order Monitor Dashboard"\npx.defaults.template = "plotly_white"\n','px.defaults.template = "plotly_white"\n')
+text=text.replace('ETF_CONFIG_PATH = "etf_config.csv"','ETF_CONFIG_PATH = r"D:\\Project\\order_sub_project\\etf_config.csv"')
+text=text.replace('import dolphindb_config as cfg','import sys\nfrom pathlib import Path as _Path\nsys.path.append(str(_Path(r"D:\\Project\\order_sub_project")))\nimport dolphindb_config as cfg')
+text=text.replace('app.layout = html.Div(','def layout():\n    return html.Div(')
+text=text.replace('@app.callback(','@callback(')
+text=text.replace('\n\nif __name__ == "__main__":\n    app.run(host="0.0.0.0", port=8051, debug=True)\n','\n')
+out.write_text(text,encoding='utf-8')
+print('written',out)

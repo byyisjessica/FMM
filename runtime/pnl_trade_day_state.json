@@ -1,0 +1,27 @@
+{
+  "current_trade_day": "2026-03-06",
+  "file_mtime": "2026-03-08 17:30:02",
+  "updated_at": "2026-03-08 19:51:57",
+  "source_file": "D:\\work\\pnl_decompo\\宽基fmm-pnl统计2026-03-06-Simple.xlsx",
+  "history": [
+    {
+      "trade_day": "2026-03-06",
+      "recorded_at": "2026-03-08 19:00:54",
+      "source_file": "宽基fmm-pnl统计2026-03-06-Simple.xlsx"
+    }
+  ],
+  "scopes": {
+    "y2026": {
+      "current_trade_day": "2026-03-06",
+      "file_mtime": "2026-03-08 19:56:57",
+      "updated_at": "2026-03-08 21:28:07",
+      "source_file": "D:\\work\\pnl_decompo\\宽基fmm-pnl统计2026-03-06-Simple_2026.xlsx"
+    },
+    "live": {
+      "current_trade_day": "2026-03-06",
+      "file_mtime": "2026-03-08 19:56:57",
+      "updated_at": "2026-03-08 21:28:08",
+      "source_file": "D:\\work\\pnl_decompo\\宽基fmm-pnl统计2026-03-06-Simple_2026.xlsx"
+    }
+  }
+}

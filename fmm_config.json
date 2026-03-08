@@ -1,0 +1,12 @@
+{
+  "pnl_data_dir": "\\\\ywnas.csc.com.cn\\cscysp\\衍生品交易部\\__衍生品交易部\\场内组\\基金做市组\\0.DeltaOne公共盘\\BYY\\PNL",
+  "fallback_data_dirs": [
+    "D:\\work\\pnl_decompo"
+  ],
+  "excel_patterns": [
+    "*Simple*.xlsx",
+    "*pnl*.xlsx",
+    "*.xlsx"
+  ],
+  "order_ingest_bat": "D:\\Project\\order_sub_project\\order_stats_dolphinDB.bat"
+}
