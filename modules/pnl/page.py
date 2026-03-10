@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import glob
 import json
+import warnings
 from datetime import datetime
 from pathlib import Path
 
@@ -15,6 +16,17 @@ from config import DATA_DIR, FALLBACK_DATA_DIRS, EXCEL_PATTERNS
 STATE_DIR = Path(__file__).resolve().parents[2] / "runtime"
 STATE_DIR.mkdir(parents=True, exist_ok=True)
 TRADE_DAY_STATE_FILE = STATE_DIR / "pnl_trade_day_state.json"
+
+
+def _to_datetime_safe(series: pd.Series) -> pd.Series:
+    # 混合格式日期列在 pandas 新版本会触发大量 warning，这里统一兼容处理
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        try:
+            return pd.to_datetime(series, errors="coerce", format="mixed")
+        except TypeError:
+            # 旧版 pandas 不支持 format="mixed"
+            return pd.to_datetime(series, errors="coerce")
 
 
 def _all_excel_files() -> list[Path]:
@@ -57,7 +69,7 @@ def _detect_trade_day(workbook: dict[str, pd.DataFrame]) -> str | None:
         if df is None or df.empty:
             continue
         for c in df.columns:
-            s = pd.to_datetime(df[c], errors="coerce")
+            s = _to_datetime_safe(df[c])
             valid = s.dropna()
             if valid.empty:
                 continue
@@ -96,7 +108,7 @@ def _pick_date_col(df: pd.DataFrame) -> str | None:
             return c
     best_col, best_ratio = None, 0.0
     for c in df.columns:
-        s = pd.to_datetime(df[c], errors="coerce")
+        s = _to_datetime_safe(df[c])
         ratio = s.notna().mean()
         if ratio > best_ratio:
             best_col, best_ratio = c, ratio
@@ -178,7 +190,7 @@ def _build_code_detail_figures(scope: str, code: str):
     if not date_col:
         return sheet_name, px.line(title=f"{code} 缺少日期列"), px.bar(title="无数据")
 
-    df[date_col] = pd.to_datetime(df[date_col], errors="coerce")
+    df[date_col] = _to_datetime_safe(df[date_col])
 
     total_col = _resolve_metric_col(df, "年初至今累计盈亏") or _pick_col_by_keywords(df, ["累计", "总", "盈亏"])
     bench_base_col = _resolve_metric_col(df, "年初至今累计基准底仓盈亏")
@@ -276,7 +288,7 @@ def _build_plot_df(scope: str, sheet_name: str) -> tuple[pd.DataFrame, str | Non
     if not date_col:
         return pd.DataFrame(), None
 
-    src[date_col] = pd.to_datetime(src[date_col], errors="coerce")
+    src[date_col] = _to_datetime_safe(src[date_col])
     total_col = _resolve_metric_col(src, "年初至今累计盈亏")
     base_col = _resolve_metric_col(src, "年初至今累计底仓盈亏")
     bench_base_col = _resolve_metric_col(src, "年初至今累计基准底仓盈亏")

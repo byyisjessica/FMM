@@ -5,6 +5,7 @@ from modules.risk_monitor import page as risk_page
 from modules.trade_analysis import page as trade_page
 from modules.order_monitor import page as order_page
 from modules.settings import page as settings_page
+from modules.signal_monitor import page as signal_page
 
 app = Dash(__name__, suppress_callback_exceptions=True)
 app.title = "FMM System"
@@ -49,6 +50,7 @@ def render_sidebar(pathname: str):
         nav_item("交易分析", "/trade_analysis", pathname),
         html.Li("监控", className="menu-group"),
         nav_item("订单监控", "/order_monitor", pathname),
+        nav_item("刷量信号监控", "/signal_monitor", pathname),
         html.Li("系统", className="menu-group"),
         nav_item("Settings", "/settings", pathname),
     ]
@@ -66,6 +68,8 @@ def render_page(pathname: str):
         return order_page.layout()
     if pathname == "/settings":
         return settings_page.layout()
+    if pathname == "/signal_monitor":
+        return signal_page.layout()
     return pnl_page.layout()
 
 
